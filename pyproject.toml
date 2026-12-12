@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "argus-websec"
+version = "0.1.0"
+description = "Passive website security check plus static code security review, with run-to-run comparison."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Abdul Karim Alfityani"}]
+dependencies = ["requests>=2.31"]
+keywords = ["security", "appsec", "laravel", "headers", "sast", "devsecops"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+argus = "argus.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["argus*"]

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.venv/
+.env
+!tests/fixtures/sample-app/.env
+argus-reports/
+.pytest_cache/

@@ -1,0 +1,25 @@
+# Run Argus on every push to your own app's repo and after each deploy.
+# Copy to .github/workflows/argus.yml in the app you want to protect.
+name: argus
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  security-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install git+https://github.com/kft55/argus.git
+      - name: Site + code review (fails on any critical finding)
+        run: argus --url https://your-site.example --code . --fail-on critical
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: argus-report
+          path: argus-reports/
